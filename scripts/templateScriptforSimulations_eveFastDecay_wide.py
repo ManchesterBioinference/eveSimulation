@@ -1,5 +1,14 @@
 ## This simulation corresponds to Simulation 10 in S2 Text (see also S10 Movie and Fig 2B)
 
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#   "numpy",
+#   "matplotlib",
+#   "imageio-ffmpeg",
+# ]
+# ///
+
 # Import helper functions
 from functionsForSimulations import *
 

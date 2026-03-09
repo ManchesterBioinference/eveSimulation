@@ -1,5 +1,14 @@
 ## This simulation corresponds to Simulation 10 in S2 Text (see also S10 Movie and Fig 2B)
 
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#   "numpy",
+#   "matplotlib",
+#   "imageio-ffmpeg",
+# ]
+# ///
+
 # Import helper functions
 from functionsForSimulations import *
 
@@ -244,12 +253,16 @@ def expand_pattern(pattern):
 embryo.set_protein_state("cad", [1 for i in range(width)])
 embryo.set_protein_state("g1", expand_pattern([0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1]))
 embryo.set_rna_state("g1", expand_pattern([1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0]))
-embryo.set_rna_ages("g1", [0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0])
-embryo.set_protein_ages("g1", [0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0])
+embryo.set_rna_ages("g1", [0, 0, 6, 6, 12, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 0, 0])
+#embryo.set_rna_ages("g1", [0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0])
+embryo.set_protein_ages("g1", [0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 18, 18, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 18, 18, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0])
+#embryo.set_protein_ages("g1", [0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0])
 embryo.set_protein_state("g2", expand_pattern([1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0]))
 embryo.set_rna_state("g2", expand_pattern([0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1]))
-embryo.set_rna_ages("g2", [0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6])
-embryo.set_protein_ages("g2", [15, 18, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0])
+embryo.set_rna_ages("g2", [0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6])
+#embryo.set_rna_ages("g2", [0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6])
+embryo.set_protein_ages("g2", [18, 18, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 18, 18, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 12, 12, 18, 18, 24, 24, 0, 0, 0, 0])
+#embryo.set_protein_ages("g2", [15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0, 0, 0, 0, 0, 3, 6, 9, 12, 15, 18, 21, 24, 0, 0, 0, 0])
 
 
 
@@ -260,6 +273,7 @@ embryo_knockdown = copy.deepcopy(embryo)
 # Run control simulation (no knockdown)
 print("Running eve fast decay simulation...")
 title_control = "eve Fast Decay: whole pair-rule system (dynamic gap inputs)"
-embryo.simulate(title_control, 160)
+embryo.simulate(title_control, 80)
 embryo.save_animation(title_control, "control_simulation_wide.mp4", framedelay=100)
+#embryo.save_animation(title_control, "control_simulation_wide_smoothed.mp4", framedelay=100)
 print(f"eve fast decay simulation completed successfully!")

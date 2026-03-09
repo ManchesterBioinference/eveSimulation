@@ -9,7 +9,15 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches 
 import matplotlib.lines as mlines
 from matplotlib import animation
+import matplotlib
 import copy
+
+# Use bundled ffmpeg from imageio-ffmpeg if available (needed for uv environments)
+try:
+    import imageio_ffmpeg
+    matplotlib.rcParams['animation.ffmpeg_path'] = imageio_ffmpeg.get_ffmpeg_exe()
+except ImportError:
+    pass
 
 ########################################################################
 
@@ -242,6 +250,7 @@ class Tissue(object):
         self.timepoint += 1
         num_cells = self.num_cells
         num_genes = len(self.genome)
+        curKO = self.knockdown_map.get(self.timepoint, {})
         for i in range(num_cells):
             cell = self.cells[i]
             curr_protein = cell.protein_state
@@ -250,7 +259,8 @@ class Tissue(object):
                 gene = self.genome[j]
                 transcription_state[j] = self.network.transcription(gene, tuple(curr_protein))
                 # Apply knockdown if this gene and position are in knockdown_map
-                if gene in self.knockdown_map and i in self.knockdown_map[gene]:
+                if gene in curKO and i in curKO[gene]:
+                    print(f"Applying knockdown: gene {gene} at position {i} (cell C{i+1}) at time {self.timepoint}")
                     transcription_state[j] = 0
             cell.update_state(transcription_state)
 
@@ -272,7 +282,7 @@ class Tissue(object):
     def set_colors(self, colors):
         self.colors = colors
 
-    def set_knockdown(self, gene, positions):
+    def set_knockdown(self, gene, time, positions):
         """Set position-specific knockdown for a gene.
         
         Args:
@@ -280,7 +290,10 @@ class Tissue(object):
             positions: list of cell positions where gene should be knocked down
         """
         assert gene in self.genome
-        self.knockdown_map[gene] = positions
+        for t in time:
+            if t not in self.knockdown_map:
+                self.knockdown_map[t] = {}
+            self.knockdown_map[t][gene] = positions
 
         
 ####################################################################

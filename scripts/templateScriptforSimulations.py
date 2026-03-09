@@ -1,5 +1,14 @@
 ## This simulation corresponds to Simulation 10 in S2 Text (see also S10 Movie and Fig 2B)
 
+# /// script
+# requires-python = ">=3.8"
+# dependencies = [
+#   "numpy",
+#   "matplotlib",
+#   "imageio-ffmpeg",
+# ]
+# ///
+
 # Import helper functions
 from functionsForSimulations import *
 
@@ -246,22 +255,26 @@ embryo.set_protein_ages("g2", [18, 24, 0, 0, 0, 0, 6, 12, 18, 24, 0, 0, 0, 0, 6,
 import copy
 embryo_knockdown = copy.deepcopy(embryo)
 
-# Run control simulation (no knockdown)
-print("Running control simulation...")
-title_control = "Control: whole pair-rule system (dynamic gap inputs)"
-embryo.simulate(title_control, 80)
-embryo.save_animation(title_control, "eve_control_simulation.mp4", framedelay=100)
-print(f"Control simulation completed successfully!")
-
+## Run control simulation (no knockdown)
+#print("Running control simulation...")
+#title_control = "Control: whole pair-rule system (dynamic gap inputs)"
+#embryo.simulate(title_control, 80)
+#embryo.save_animation(title_control, "eve_control_simulation.mp4", framedelay=100)
+#print(f"Control simulation completed successfully!")
+#
 # Set eve knockdown on the copy at posterior side of each stripe
 # Eve first appears in C3,C4,C5 (indices 2,3,4), C11,C12,C13 (indices 10,11,12), and C19 (index 18)
 # Knock out eve at the posterior (rightmost) nucleus of each stripe
 # C5 = index 4, C13 = index 12, C19 = index 18
-knockdown_positions = [4, 12, 18]
-embryo_knockdown.set_knockdown("eve", knockdown_positions)
+embryo_knockdown.set_knockdown(gene = "eve", time=range(1,7), positions = [4,12])
+embryo_knockdown.set_knockdown(gene = "eve", time=range(7,13),  positions = [3,11, 19])
+embryo_knockdown.set_knockdown(gene = "eve", time=range(13,19), positions = [2,10, 18])
+embryo_knockdown.set_knockdown(gene = "eve", time=range(19,25), positions = [1,9, 17])
+embryo_knockdown.set_knockdown(gene = "eve", time=range(25,31), positions = [0,8, 16])
+embryo_knockdown.set_knockdown(gene = "eve", time=range(31,37), positions = [7, 15])
 
 # Verify knockdown is set
-print(f"\nKnockdown configured: eve at positions {knockdown_positions} (cells C5, C13, C19)")
+#print(f"\nKnockdown configured: eve at positions {knockdown_positions} (cells C5, C13, C19)")
 print(f"Knockdown map: {embryo_knockdown.knockdown_map}")
 
 # Run knockdown simulation
@@ -270,7 +283,7 @@ title_knockdown = "Knockdown: eve at posterior stripe boundaries"
 embryo_knockdown.simulate(title_knockdown, 80)
 embryo_knockdown.save_animation(title_knockdown, "eve_knockdown_simulation.mp4", framedelay=100)
 print(f"Knockdown simulation completed successfully!")
-print(f"Eve knockdown applied at C5, C13, C19 (indices {knockdown_positions})")
+#print(f"Eve knockdown applied at C5, C13, C19 (indices {knockdown_positions})")
 
 print("\nBoth simulations complete. Output files:")
 print("  - eve_control_simulation.mp4")
